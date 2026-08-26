@@ -71,7 +71,7 @@ fun MainScreen( modifier: Modifier = Modifier, mainViewModel: MainViewModel = vi
            ),
            modifier = Modifier.fillMaxWidth(),
            onValueChange = {
-               mainViewModel.updateAge(it.toInt())
+               mainViewModel.updateAge(it.toIntOrNull())
            },
        )
 

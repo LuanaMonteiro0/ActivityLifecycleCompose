@@ -32,8 +32,8 @@ class MainViewModel: ViewModel() {
         this.name = name
     }
 
-    fun updateAge(age: Int){
-        this.age = age
+    fun updateAge(age: Int?){
+        this.age = age ?: 0
     }
 
 
