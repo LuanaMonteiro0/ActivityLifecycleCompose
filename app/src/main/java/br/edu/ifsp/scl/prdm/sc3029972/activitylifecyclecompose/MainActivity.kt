@@ -42,7 +42,7 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun MainScreen( modifier: Modifier = Modifier) {
     var name by rememberSaveable { mutableStateOf("") } //usar o by o Pedro acha melhor
-    //como quem se altera é o value do objeto age
+    //como quem se altera é o value do objeto age o proprio age pode ser val
     var age = rememberSaveable { mutableStateOf("") }
 
    Column(
