@@ -21,6 +21,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.viewmodel.compose.viewModel
 import br.edu.ifsp.scl.prdm.sc3029972.activitylifecyclecompose.ui.theme.ActivityLifecycleComposeTheme
 
 class MainActivity : ComponentActivity() {
@@ -40,16 +41,12 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun MainScreen( modifier: Modifier = Modifier) {
-    var name by rememberSaveable { mutableStateOf("") } //usar o by o Pedro acha melhor
-    //como quem se altera é o value do objeto age o proprio age pode ser val
-    var age = rememberSaveable { mutableStateOf("") }
-
+fun MainScreen( modifier: Modifier = Modifier, mainViewModel: MainViewModel = viewModel()) {
    Column(
        modifier = modifier.fillMaxSize()
    ) {
        TextField(
-           value = name,
+           value = mainViewModel.name,
            label = {
                Text(
                    text = "Name"
@@ -59,11 +56,11 @@ fun MainScreen( modifier: Modifier = Modifier) {
                keyboardType = KeyboardType.Text
            ),
            modifier = Modifier.fillMaxWidth(),
-           onValueChange = { nomeParam -> name = nomeParam },
+           onValueChange = { nomeParam -> mainViewModel.updateName(nomeParam) },
        )
 
        TextField(
-           value = age.value,
+           value = mainViewModel.age.toString(),
            label = {
                Text(
                    text = "Age"
@@ -74,7 +71,7 @@ fun MainScreen( modifier: Modifier = Modifier) {
            ),
            modifier = Modifier.fillMaxWidth(),
            onValueChange = {
-            age.value = it
+               mainViewModel.updateAge(it.toInt())
            },
        )
 
