@@ -4,6 +4,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -20,11 +21,20 @@ import kotlinx.coroutines.flow.update
 
 
 //pode usar a androidViewModel também mas é melhor usar a ViewModel
-class MainViewModel: ViewModel() {
+class MainViewModel(val savedStateHandle: SavedStateHandle): ViewModel() {
+
+    //funciona como um enumeration
+    // pra guradar constantes
+    //é um singleton interno a classe
+    private companion object{
+        const val USER_KEY="user"
+    }
+
+
 
     //isso garante que as modificações do estado mutavel _uiState estejam apenas aqui dentro
     // o uiState esta exposto mas só posso usar o get nele pq ele não é mutable
-    private val _uiState = MutableStateFlow(User())
+    private val _uiState = MutableStateFlow(savedStateHandle[USER_KEY] ?: User())
     val uiState: StateFlow<User> = _uiState.asStateFlow()
 
     val x = mutableStateOf("")
@@ -56,6 +66,9 @@ class MainViewModel: ViewModel() {
         //para ser essa copia, ai ele atualiza só exatamente o que eu pedi
         //pra ele atualizar
         _uiState.update { it.copy(name = name)  }
+
+        //essa linha guarda os dados da instancia se meu processo morrer
+        savedStateHandle[USER_KEY] = _uiState.value.copy(name = name)
     }
 
     fun updateAge(age: Int?){
@@ -67,6 +80,12 @@ class MainViewModel: ViewModel() {
         _uiState.update {
             User(name = it.name, age = age?: 0)
         }
+        //como pode ser que o objeto de cima seja atualizado antes do de baixo
+        //é foda, não entendi, melhor ouvir a explicação na gravação depois
+
+        //use desse jeito se possível.
+        savedStateHandle[USER_KEY] =
+            (savedStateHandle[USER_KEY] as? User)?.copy(age = age?: 0) ?: User(age = age?: 0)
     }
 
 
