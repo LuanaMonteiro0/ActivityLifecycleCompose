@@ -13,6 +13,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -21,6 +22,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import br.edu.ifsp.scl.prdm.sc3029972.activitylifecyclecompose.ui.theme.ActivityLifecycleComposeTheme
 
@@ -42,11 +44,18 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun MainScreen( modifier: Modifier = Modifier, mainViewModel: MainViewModel = viewModel()) {
-   Column(
+   // nesse aqui o estado passa a ter dependencia do ciclo de vida de quem
+    //criou o objeto
+    //então aqui a mainScreen cria o objeto
+    //se a main screen morrer morre tudo
+    //val uiState by mainViewModel.uiState.collectAsStateWithLifecycle()
+    val uiState by mainViewModel.uiState.collectAsState()
+
+    Column(
        modifier = modifier.fillMaxSize()
    ) {
        TextField(
-           value = mainViewModel.name,
+           value = uiState.name,
            label = {
                Text(
                    text = "Name"
@@ -60,7 +69,7 @@ fun MainScreen( modifier: Modifier = Modifier, mainViewModel: MainViewModel = vi
        )
 
        TextField(
-           value = mainViewModel.age.toString(),
+           value = uiState.age.toString(),
            label = {
                Text(
                    text = "Age"
